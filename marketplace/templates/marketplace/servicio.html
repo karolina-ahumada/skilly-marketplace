@@ -1,0 +1,53 @@
+{% extends 'marketplace/base.html' %}
+{% block titulo %}{{ servicio.nombre }} - Skilly{% endblock %}
+
+{% block contenido %}
+<section class="hero-filtro">
+    <p class="breadcrumb">
+        <a href="{% url 'lista_servicios' %}">Servicios</a> /
+        <a href="{% url 'profesionales_categoria' servicio.categoria.slug %}">{{ servicio.categoria.nombre }}</a> /
+        {{ servicio.nombre }}
+    </p>
+    <h1>{{ servicio.nombre }}</h1>
+    {% if servicio.descripcion %}<p>{{ servicio.descripcion }}</p>{% endif %}
+</section>
+
+<section class="lista-profesionales">
+    <p class="contador">{{ total_fichas }} profesional{{ total_fichas|pluralize:"es" }} para elegir</p>
+
+    {% if fichas %}
+        <div class="grid-profesionales">
+            {% for f in fichas %}
+                {% with p=f.profesional %}
+                <div class="tarjeta-profesional">
+                    <div class="avatar-placeholder">{{ p.nombre|first }}</div>
+                    <h3>{{ p.nombre }}</h3>
+                    <p class="especialidad">{{ p.especialidad }} · {{ p.ciudad }}</p>
+                    <span class="badge-nivel">{{ p.get_nivel_display }}</span>
+                    <p class="rating">⭐ {{ p.calificacion }} <span class="resenas">({{ p.numero_resenas }} reseñas)</span></p>
+                    {% if f.precio_referencial %}
+                        <p class="especialidad">Desde ${{ f.precio_referencial }}</p>
+                    {% endif %}
+                    {% if f.descripcion %}<p>{{ f.descripcion }}</p>{% endif %}
+                    {% if p.habilidades_blandas %}
+                        <p><strong>Habilidades blandas:</strong> {{ p.habilidades_blandas }}</p>
+                    {% endif %}
+                    {% if p.debilidades %}
+                        <p><strong>A mejorar:</strong> {{ p.debilidades }}</p>
+                    {% endif %}
+                    <div class="tags">
+                        {% for tag in p.lista_tags %}
+                            <span class="tag">{{ tag }}</span>
+                        {% endfor %}
+                    </div>
+                    <a href="{% url 'solicitar_ficha' f.pk %}" class="boton-secundario">Elegir profesional</a>
+                    <a href="{% url 'detalle_profesional' p.pk %}" class="enlace-perfil">Ver perfil completo</a>
+                </div>
+                {% endwith %}
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="sin-resultados">Aún no hay profesionales para este servicio.</p>
+    {% endif %}
+</section>
+{% endblock %}

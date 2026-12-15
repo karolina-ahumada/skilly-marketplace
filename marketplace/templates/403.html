@@ -1,0 +1,16 @@
+{% extends 'marketplace/base.html' %}
+{% block titulo %}Acceso denegado - Skilly{% endblock %}
+
+{% block contenido %}
+<div class="contenedor-form">
+    <div class="tarjeta-form">
+        <h2>No tienes permiso para esta acción</h2>
+        <p>Tu usuario puede entrar al panel, pero no tiene el permiso necesario para esta parte. Si lo necesitas, pídeselo a un administrador.</p>
+        {% if user.is_staff %}
+            <a href="{% url 'gestion' %}" class="boton-cancelar boton-ancho">Volver al panel</a>
+        {% else %}
+            <a href="{% url 'lista_servicios' %}" class="boton-cancelar boton-ancho">Volver a los servicios</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

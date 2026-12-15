@@ -1,0 +1,638 @@
+[
+  {
+    "model": "marketplace.categoria",
+    "pk": 1,
+    "fields": {
+      "nombre": "Electricidad & Plomería",
+      "slug": "electricidad_plomeria",
+      "icono": "🔧"
+    }
+  },
+  {
+    "model": "marketplace.categoria",
+    "pk": 2,
+    "fields": {
+      "nombre": "Diseño & Creatividad",
+      "slug": "diseno_creatividad",
+      "icono": "🎨"
+    }
+  },
+  {
+    "model": "marketplace.categoria",
+    "pk": 3,
+    "fields": {
+      "nombre": "Cuidado Infantil",
+      "slug": "cuidado_infantil",
+      "icono": "👶"
+    }
+  },
+  {
+    "model": "marketplace.categoria",
+    "pk": 4,
+    "fields": {
+      "nombre": "Jardinería & Hogar",
+      "slug": "jardineria_hogar",
+      "icono": "🌿"
+    }
+  },
+  {
+    "model": "marketplace.categoria",
+    "pk": 5,
+    "fields": {
+      "nombre": "Tutorías & Educación",
+      "slug": "tutorias_educacion",
+      "icono": "📚"
+    }
+  },
+  {
+    "model": "marketplace.categoria",
+    "pk": 6,
+    "fields": {
+      "nombre": "Cuidado de Mascotas",
+      "slug": "cuidado_mascotas",
+      "icono": "🐾"
+    }
+  },
+  {
+    "model": "marketplace.servicio",
+    "pk": 1,
+    "fields": {
+      "categoria": 1,
+      "nombre": "Instalación eléctrica",
+      "descripcion": "Instalación y revisión de circuitos, enchufes e iluminación."
+    }
+  },
+  {
+    "model": "marketplace.servicio",
+    "pk": 2,
+    "fields": {
+      "categoria": 1,
+      "nombre": "Reparación de cañerías",
+      "descripcion": "Arreglo de filtraciones, cañerías y artefactos sanitarios."
+    }
+  },
+  {
+    "model": "marketplace.servicio",
+    "pk": 3,
+    "fields": {
+      "categoria": 2,
+      "nombre": "Diseño de logos y marca",
+      "descripcion": "Creación de identidad visual para emprendimientos."
+    }
+  },
+  {
+    "model": "marketplace.servicio",
+    "pk": 4,
+    "fields": {
+      "categoria": 2,
+      "nombre": "Diseño para redes sociales",
+      "descripcion": "Piezas gráficas y plantillas para redes sociales."
+    }
+  },
+  {
+    "model": "marketplace.servicio",
+    "pk": 5,
+    "fields": {
+      "categoria": 3,
+      "nombre": "Cuidado de niños a domicilio",
+      "descripcion": "Cuidado en el hogar por horas o jornada completa."
+    }
+  },
+  {
+    "model": "marketplace.servicio",
+    "pk": 6,
+    "fields": {
+      "categoria": 3,
+      "nombre": "Cuidado después del colegio",
+      "descripcion": "Acompañamiento y apoyo en la tarde, tras la jornada escolar."
+    }
+  },
+  {
+    "model": "marketplace.servicio",
+    "pk": 7,
+    "fields": {
+      "categoria": 4,
+      "nombre": "Poda y mantención de jardín",
+      "descripcion": "Poda, limpieza y cuidado regular de áreas verdes."
+    }
+  },
+  {
+    "model": "marketplace.servicio",
+    "pk": 8,
+    "fields": {
+      "categoria": 4,
+      "nombre": "Decoración de terrazas y jardines",
+      "descripcion": "Diseño y ambientación de espacios exteriores."
+    }
+  },
+  {
+    "model": "marketplace.servicio",
+    "pk": 9,
+    "fields": {
+      "categoria": 5,
+      "nombre": "Clases de matemáticas",
+      "descripcion": "Clases particulares de matemáticas, básica y media."
+    }
+  },
+  {
+    "model": "marketplace.servicio",
+    "pk": 10,
+    "fields": {
+      "categoria": 5,
+      "nombre": "Reforzamiento escolar",
+      "descripcion": "Apoyo en tareas y reforzamiento de contenidos."
+    }
+  },
+  {
+    "model": "marketplace.servicio",
+    "pk": 11,
+    "fields": {
+      "categoria": 6,
+      "nombre": "Paseo de perros",
+      "descripcion": "Paseos diarios o por horas, con reporte al dueño."
+    }
+  },
+  {
+    "model": "marketplace.servicio",
+    "pk": 12,
+    "fields": {
+      "categoria": 6,
+      "nombre": "Cuidado de mascotas a domicilio",
+      "descripcion": "Visitas para alimentar y acompañar mascotas en casa."
+    }
+  },
+  {
+    "model": "marketplace.profesional",
+    "pk": 1,
+    "fields": {
+      "nombre": "Sofía Vargas",
+      "especialidad": "Tutora de Matemáticas",
+      "ciudad": "Medellín",
+      "nivel": "emergente",
+      "calificacion": "4.9",
+      "numero_resenas": 18,
+      "tags": "Primaria, Cálculo",
+      "habilidades_blandas": "Paciencia y buena comunicación con niños.",
+      "debilidades": "Poca experiencia con grupos grandes."
+    }
+  },
+  {
+    "model": "marketplace.profesional",
+    "pk": 2,
+    "fields": {
+      "nombre": "Carlos Méndez",
+      "especialidad": "Diseñador Gráfico",
+      "ciudad": "Bogotá",
+      "nivel": "innovador",
+      "calificacion": "5.0",
+      "numero_resenas": 42,
+      "tags": "Logos, Branding",
+      "habilidades_blandas": "Creatividad y escucha activa del cliente.",
+      "debilidades": "Tiende a tomar más proyectos de los que puede entregar."
+    }
+  },
+  {
+    "model": "marketplace.profesional",
+    "pk": 3,
+    "fields": {
+      "nombre": "Ana Rodríguez",
+      "especialidad": "Electricista",
+      "ciudad": "Bogotá",
+      "nivel": "avanzado",
+      "calificacion": "4.9",
+      "numero_resenas": 127,
+      "tags": "Instalaciones, Mantenimiento",
+      "habilidades_blandas": "Responsabilidad y explica con claridad cada trabajo.",
+      "debilidades": "Agenda muy llena, poca disponibilidad inmediata."
+    }
+  },
+  {
+    "model": "marketplace.profesional",
+    "pk": 4,
+    "fields": {
+      "nombre": "Luis Herrera",
+      "especialidad": "Plomero",
+      "ciudad": "Cali",
+      "nivel": "capacitado",
+      "calificacion": "4.7",
+      "numero_resenas": 56,
+      "tags": "Reparaciones, Urgencias",
+      "habilidades_blandas": "Rapidez de respuesta y trato cordial.",
+      "debilidades": "Le cuesta estimar plazos en trabajos grandes."
+    }
+  },
+  {
+    "model": "marketplace.profesional",
+    "pk": 5,
+    "fields": {
+      "nombre": "Camila Rojas",
+      "especialidad": "Niñera",
+      "ciudad": "Medellín",
+      "nivel": "capacitado",
+      "calificacion": "4.8",
+      "numero_resenas": 33,
+      "tags": "Niñera, Guardería",
+      "habilidades_blandas": "Empatía y manejo tranquilo de situaciones difíciles.",
+      "debilidades": "Disponibilidad limitada los fines de semana."
+    }
+  },
+  {
+    "model": "marketplace.profesional",
+    "pk": 6,
+    "fields": {
+      "nombre": "Diego Salazar",
+      "especialidad": "Jardinero",
+      "ciudad": "Cali",
+      "nivel": "emergente",
+      "calificacion": "4.6",
+      "numero_resenas": 12,
+      "tags": "Poda, Decoración",
+      "habilidades_blandas": "Puntualidad y disposición a aprender.",
+      "debilidades": "Poca experiencia en diseño de paisajes."
+    }
+  },
+  {
+    "model": "marketplace.profesional",
+    "pk": 7,
+    "fields": {
+      "nombre": "Valentina Cruz",
+      "especialidad": "Paseadora de perros",
+      "ciudad": "Bogotá",
+      "nivel": "avanzado",
+      "calificacion": "4.9",
+      "numero_resenas": 64,
+      "tags": "Paseo, Veterinaria",
+      "habilidades_blandas": "Constancia y cariño con los animales.",
+      "debilidades": "No acepta perros de razas muy grandes."
+    }
+  },
+  {
+    "model": "marketplace.profesional",
+    "pk": 8,
+    "fields": {
+      "nombre": "Marcos Pino",
+      "especialidad": "Electricista",
+      "ciudad": "Bogotá",
+      "nivel": "capacitado",
+      "calificacion": "4.6",
+      "numero_resenas": 31,
+      "tags": "Instalaciones, Iluminación",
+      "habilidades_blandas": "Orden y limpieza en el trabajo.",
+      "debilidades": "Poca experiencia en instalaciones industriales."
+    }
+  },
+  {
+    "model": "marketplace.profesional",
+    "pk": 9,
+    "fields": {
+      "nombre": "Lucía Fernández",
+      "especialidad": "Diseñadora de Marca",
+      "ciudad": "Medellín",
+      "nivel": "avanzado",
+      "calificacion": "4.8",
+      "numero_resenas": 37,
+      "tags": "Branding, Redes sociales",
+      "habilidades_blandas": "Comunicación clara y trabajo en equipo.",
+      "debilidades": "Prefiere proyectos con plazos flexibles."
+    }
+  },
+  {
+    "model": "marketplace.profesional",
+    "pk": 10,
+    "fields": {
+      "nombre": "Andrés Torres",
+      "especialidad": "Profesor de Matemáticas y Física",
+      "ciudad": "Bogotá",
+      "nivel": "capacitado",
+      "calificacion": "4.7",
+      "numero_resenas": 29,
+      "tags": "Secundaria, Preuniversitario",
+      "habilidades_blandas": "Método ordenado y motivación a los estudiantes.",
+      "debilidades": "Clases más teóricas que prácticas."
+    }
+  },
+  {
+    "model": "marketplace.profesional",
+    "pk": 11,
+    "fields": {
+      "nombre": "Paula Mora",
+      "especialidad": "Cuidadora de mascotas",
+      "ciudad": "Cali",
+      "nivel": "capacitado",
+      "calificacion": "4.7",
+      "numero_resenas": 22,
+      "tags": "Mascotas, Domicilio",
+      "habilidades_blandas": "Confiabilidad y buena comunicación con los dueños.",
+      "debilidades": "No cuida animales exóticos."
+    }
+  },
+  {
+    "model": "marketplace.profesional",
+    "pk": 12,
+    "fields": {
+      "nombre": "Jorge Ramírez",
+      "especialidad": "Jardinero paisajista",
+      "ciudad": "Medellín",
+      "nivel": "avanzado",
+      "calificacion": "4.8",
+      "numero_resenas": 48,
+      "tags": "Paisajismo, Terrazas",
+      "habilidades_blandas": "Visión creativa y atención al detalle.",
+      "debilidades": "Presupuestos más altos que el promedio."
+    }
+  },
+  {
+    "model": "marketplace.profesional",
+    "pk": 13,
+    "fields": {
+      "nombre": "Hernán Ortiz",
+      "especialidad": "Gasfíter",
+      "ciudad": "Bogotá",
+      "nivel": "emergente",
+      "calificacion": "4.5",
+      "numero_resenas": 9,
+      "tags": "Cañerías, Filtraciones",
+      "habilidades_blandas": "Disposición y trato respetuoso.",
+      "debilidades": "Aún construye su cartera de clientes."
+    }
+  },
+  {
+    "model": "marketplace.profesional",
+    "pk": 14,
+    "fields": {
+      "nombre": "Daniela Pardo",
+      "especialidad": "Niñera",
+      "ciudad": "Cali",
+      "nivel": "emergente",
+      "calificacion": "4.6",
+      "numero_resenas": 11,
+      "tags": "Niñera, Apoyo escolar",
+      "habilidades_blandas": "Creatividad en juegos y actividades.",
+      "debilidades": "Sin experiencia con bebés menores de un año."
+    }
+  },
+  {
+    "model": "marketplace.fichaservicio",
+    "pk": 1,
+    "fields": {
+      "servicio": 1,
+      "profesional": 3,
+      "precio_referencial": 35000,
+      "descripcion": "Instalaciones completas con certificación.",
+      "disponible": true
+    }
+  },
+  {
+    "model": "marketplace.fichaservicio",
+    "pk": 2,
+    "fields": {
+      "servicio": 1,
+      "profesional": 8,
+      "precio_referencial": 28000,
+      "descripcion": "Instalación de enchufes e iluminación LED.",
+      "disponible": true
+    }
+  },
+  {
+    "model": "marketplace.fichaservicio",
+    "pk": 3,
+    "fields": {
+      "servicio": 2,
+      "profesional": 4,
+      "precio_referencial": 25000,
+      "descripcion": "Atención de urgencias y filtraciones.",
+      "disponible": true
+    }
+  },
+  {
+    "model": "marketplace.fichaservicio",
+    "pk": 4,
+    "fields": {
+      "servicio": 2,
+      "profesional": 13,
+      "precio_referencial": 18000,
+      "descripcion": "Reparaciones menores y mantención de cañerías.",
+      "disponible": true
+    }
+  },
+  {
+    "model": "marketplace.fichaservicio",
+    "pk": 5,
+    "fields": {
+      "servicio": 3,
+      "profesional": 2,
+      "precio_referencial": 90000,
+      "descripcion": "Logo y manual de marca completo.",
+      "disponible": true
+    }
+  },
+  {
+    "model": "marketplace.fichaservicio",
+    "pk": 6,
+    "fields": {
+      "servicio": 3,
+      "profesional": 9,
+      "precio_referencial": 70000,
+      "descripcion": "Logo y paleta de colores para emprendimientos.",
+      "disponible": true
+    }
+  },
+  {
+    "model": "marketplace.fichaservicio",
+    "pk": 7,
+    "fields": {
+      "servicio": 4,
+      "profesional": 9,
+      "precio_referencial": 45000,
+      "descripcion": "Pack mensual de publicaciones y plantillas.",
+      "disponible": true
+    }
+  },
+  {
+    "model": "marketplace.fichaservicio",
+    "pk": 8,
+    "fields": {
+      "servicio": 4,
+      "profesional": 2,
+      "precio_referencial": 60000,
+      "descripcion": "Línea gráfica y piezas para campañas.",
+      "disponible": true
+    }
+  },
+  {
+    "model": "marketplace.fichaservicio",
+    "pk": 9,
+    "fields": {
+      "servicio": 5,
+      "profesional": 5,
+      "precio_referencial": 12000,
+      "descripcion": "Cuidado por hora con experiencia en guardería.",
+      "disponible": true
+    }
+  },
+  {
+    "model": "marketplace.fichaservicio",
+    "pk": 10,
+    "fields": {
+      "servicio": 5,
+      "profesional": 14,
+      "precio_referencial": 9000,
+      "descripcion": "Cuidado por hora con actividades lúdicas.",
+      "disponible": true
+    }
+  },
+  {
+    "model": "marketplace.fichaservicio",
+    "pk": 11,
+    "fields": {
+      "servicio": 6,
+      "profesional": 5,
+      "precio_referencial": 10000,
+      "descripcion": "Recogida del colegio y supervisión de tareas.",
+      "disponible": true
+    }
+  },
+  {
+    "model": "marketplace.fichaservicio",
+    "pk": 12,
+    "fields": {
+      "servicio": 6,
+      "profesional": 14,
+      "precio_referencial": 8000,
+      "descripcion": "Acompañamiento y juegos después del colegio.",
+      "disponible": true
+    }
+  },
+  {
+    "model": "marketplace.fichaservicio",
+    "pk": 13,
+    "fields": {
+      "servicio": 7,
+      "profesional": 6,
+      "precio_referencial": 20000,
+      "descripcion": "Poda y limpieza de jardines pequeños.",
+      "disponible": true
+    }
+  },
+  {
+    "model": "marketplace.fichaservicio",
+    "pk": 14,
+    "fields": {
+      "servicio": 7,
+      "profesional": 12,
+      "precio_referencial": 32000,
+      "descripcion": "Poda técnica y mantención programada.",
+      "disponible": true
+    }
+  },
+  {
+    "model": "marketplace.fichaservicio",
+    "pk": 15,
+    "fields": {
+      "servicio": 8,
+      "profesional": 12,
+      "precio_referencial": 60000,
+      "descripcion": "Diseño completo de terrazas y jardines.",
+      "disponible": true
+    }
+  },
+  {
+    "model": "marketplace.fichaservicio",
+    "pk": 16,
+    "fields": {
+      "servicio": 8,
+      "profesional": 6,
+      "precio_referencial": 35000,
+      "descripcion": "Decoración con plantas y maceteros.",
+      "disponible": true
+    }
+  },
+  {
+    "model": "marketplace.fichaservicio",
+    "pk": 17,
+    "fields": {
+      "servicio": 9,
+      "profesional": 1,
+      "precio_referencial": 10000,
+      "descripcion": "Clases para primaria y cálculo inicial.",
+      "disponible": true
+    }
+  },
+  {
+    "model": "marketplace.fichaservicio",
+    "pk": 18,
+    "fields": {
+      "servicio": 9,
+      "profesional": 10,
+      "precio_referencial": 15000,
+      "descripcion": "Clases para secundaria y preuniversitario.",
+      "disponible": true
+    }
+  },
+  {
+    "model": "marketplace.fichaservicio",
+    "pk": 19,
+    "fields": {
+      "servicio": 10,
+      "profesional": 10,
+      "precio_referencial": 14000,
+      "descripcion": "Reforzamiento de matemáticas y física.",
+      "disponible": true
+    }
+  },
+  {
+    "model": "marketplace.fichaservicio",
+    "pk": 20,
+    "fields": {
+      "servicio": 10,
+      "profesional": 1,
+      "precio_referencial": 9000,
+      "descripcion": "Apoyo en tareas de primaria.",
+      "disponible": true
+    }
+  },
+  {
+    "model": "marketplace.fichaservicio",
+    "pk": 21,
+    "fields": {
+      "servicio": 11,
+      "profesional": 7,
+      "precio_referencial": 8000,
+      "descripcion": "Paseos de 1 hora con reporte fotográfico.",
+      "disponible": true
+    }
+  },
+  {
+    "model": "marketplace.fichaservicio",
+    "pk": 22,
+    "fields": {
+      "servicio": 11,
+      "profesional": 11,
+      "precio_referencial": 7000,
+      "descripcion": "Paseos diarios en horario flexible.",
+      "disponible": true
+    }
+  },
+  {
+    "model": "marketplace.fichaservicio",
+    "pk": 23,
+    "fields": {
+      "servicio": 12,
+      "profesional": 11,
+      "precio_referencial": 12000,
+      "descripcion": "Visitas diarias para alimentar y jugar.",
+      "disponible": true
+    }
+  },
+  {
+    "model": "marketplace.fichaservicio",
+    "pk": 24,
+    "fields": {
+      "servicio": 12,
+      "profesional": 7,
+      "precio_referencial": 13000,
+      "descripcion": "Visitas con paseo incluido.",
+      "disponible": true
+    }
+  }
+]

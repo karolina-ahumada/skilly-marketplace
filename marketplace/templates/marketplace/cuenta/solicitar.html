@@ -1,0 +1,37 @@
+{% extends 'marketplace/base.html' %}
+{% block titulo %}{{ titulo }} - Skilly{% endblock %}
+
+{% block contenido %}
+<div class="contenedor-form">
+    <p class="breadcrumb">
+        {% if edicion %}
+            <a href="{% url 'mis_solicitudes' %}">Mis solicitudes</a>
+        {% else %}
+            <a href="{% url 'detalle_servicio' ficha.servicio.pk %}">{{ ficha.servicio.nombre }}</a>
+        {% endif %}
+        / {{ titulo }}
+    </p>
+
+    <div class="tarjeta-form">
+        <h2>{{ titulo }}</h2>
+
+        <div class="resumen-ficha">
+            <strong>{{ ficha.servicio.nombre }}</strong> con
+            <a href="{% url 'detalle_profesional' ficha.profesional.pk %}">{{ ficha.profesional.nombre }}</a>
+            {% if ficha.precio_referencial %}<br><span class="resenas">Desde ${{ ficha.precio_referencial }}</span>{% endif %}
+        </div>
+
+        <form method="POST"{% if edicion %} data-confirmar="¿Guardar los cambios de la solicitud?"{% endif %}>
+            {% csrf_token %}
+            {% include 'marketplace/_campos_form.html' %}
+
+            <button type="submit" class="boton-principal">{{ boton }}</button>
+            {% if edicion %}
+                <a href="{% url 'mis_solicitudes' %}" class="boton-cancelar boton-ancho">Cancelar</a>
+            {% else %}
+                <a href="{% url 'detalle_servicio' ficha.servicio.pk %}" class="boton-cancelar boton-ancho">Cancelar</a>
+            {% endif %}
+        </form>
+    </div>
+</div>
+{% endblock %}

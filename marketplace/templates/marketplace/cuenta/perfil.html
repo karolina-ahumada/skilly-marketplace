@@ -1,0 +1,26 @@
+{% extends 'marketplace/base.html' %}
+{% block titulo %}Mi perfil - Skilly{% endblock %}
+
+{% block contenido %}
+<div class="contenedor-form">
+    <div class="tarjeta-form">
+        <h2>{% if perfil %}Mi perfil profesional{% else %}Crea tu perfil profesional{% endif %}</h2>
+        {% if perfil %}
+            <p class="especialidad">
+                Nivel: <strong>{{ perfil.get_nivel_display }}</strong> ·
+                Calificación: ⭐ {{ perfil.calificacion }} ({{ perfil.numero_resenas }} reseñas).
+                El nivel y la calificación los asigna Skilly según tu trabajo.
+            </p>
+            <p><a href="{% url 'detalle_profesional' perfil.pk %}">Ver cómo me ve un cliente</a></p>
+        {% else %}
+            <p class="especialidad">Este perfil es lo que verán los clientes en el marketplace.</p>
+        {% endif %}
+
+        <form method="POST"{% if perfil %} data-confirmar="¿Guardar los cambios de tu perfil?"{% endif %}>
+            {% csrf_token %}
+            {% include 'marketplace/_campos_form.html' %}
+            <button type="submit" class="boton-principal">{% if perfil %}Guardar cambios{% else %}Crear perfil{% endif %}</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

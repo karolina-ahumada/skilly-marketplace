@@ -1,0 +1,42 @@
+{% extends 'marketplace/base.html' %}
+{% block titulo %}Cookies - Skilly{% endblock %}
+
+{% block contenido %}
+<div class="contenedor-form contenedor-cookies">
+    <p class="breadcrumb"><a href="{% url 'lista_servicios' %}">Inicio</a> / Cookies</p>
+
+    <div class="tarjeta-form">
+        <h2>Uso de cookies en Skilly</h2>
+        <p>Una cookie es un archivo pequeño que el sitio guarda en tu navegador. Skilly usa pocas y solo para que el sitio funcione y para recordar tus preferencias. <strong>No usamos cookies de publicidad ni de seguimiento</strong>, y ninguna cookie guarda tu contraseña: tus datos quedan en el servidor y la cookie de sesión solo lleva un identificador.</p>
+
+        <div class="tabla-contenedor">
+            <table class="tabla-crud">
+                <thead>
+                    <tr><th>Cookie</th><th>Tipo</th><th>Para qué sirve</th><th>Duración</th></tr>
+                </thead>
+                <tbody>
+                    {% for c in cookies_del_sitio %}
+                        <tr>
+                            <td><code>{{ c.nombre }}</code></td>
+                            <td>{{ c.tipo }}</td>
+                            <td>{{ c.para_que }}</td>
+                            <td>{{ c.duracion }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <h3>Elige qué cookies permites</h3>
+        <p class="ayuda">
+            {% if cookies_decidido %}
+                Tu elección actual: necesarias {% if cookies_necesarias %}activadas{% else %}desactivadas{% endif %} y preferencias {% if cookies_preferencias %}activadas{% else %}desactivadas{% endif %}. Puedes cambiarla cuando quieras.
+            {% else %}
+                Aún no has elegido.
+            {% endif %}
+        </p>
+        {% url 'lista_servicios' as siguiente_cookies %}
+        {% include 'marketplace/_form_cookies.html' with siguiente_cookies=siguiente_cookies %}
+    </div>
+</div>
+{% endblock %}

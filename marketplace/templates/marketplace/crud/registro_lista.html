@@ -1,0 +1,53 @@
+{% extends 'marketplace/base.html' %}
+{% block titulo %}Registros - Gestión Skilly{% endblock %}
+
+{% block contenido %}
+<section class="hero-filtro">
+    <p class="breadcrumb"><a href="{% url 'gestion' %}">Gestión</a> / Registros</p>
+    <div class="cabecera-crud">
+        <h1>Registros</h1>
+        {% if perms.marketplace.add_registro %}
+            <a href="{% url 'registro_crear' %}" class="boton-crear">+ Nuevo registro</a>
+        {% endif %}
+    </div>
+</section>
+
+<section class="lista-profesionales">
+    {% include 'marketplace/_buscador.html' with placeholder='Buscar por nombre, correo o ciudad' %}
+
+    <p class="contador">{{ page_obj.paginator.count }} registro{{ page_obj.paginator.count|pluralize }}</p>
+
+    {% if page_obj %}
+        <div class="tabla-contenedor">
+            <table class="tabla-crud">
+                <thead>
+                    <tr>
+                        <th>ID</th><th>Tipo</th><th>Nombre</th><th>Correo</th><th>Teléfono</th>
+                        <th>Ciudad</th><th>Creado</th><th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in page_obj %}
+                        <tr>
+                            <td>{{ r.id }}</td>
+                            <td>{{ r.get_tipo_usuario_display }}</td>
+                            <td>{{ r.nombre }} {{ r.apellido }}</td>
+                            <td>{{ r.email }}</td>
+                            <td>{{ r.telefono|default:"—" }}</td>
+                            <td>{{ r.ciudad|default:"—" }}</td>
+                            <td>{{ r.creado_en|date:"d-m-Y H:i" }}</td>
+                            <td class="acciones">
+                                {% if perms.marketplace.change_registro %}<a href="{% url 'registro_editar' r.pk %}" class="accion-editar">Editar</a>{% endif %}
+                                {% if perms.marketplace.delete_registro %}<a href="{% url 'registro_eliminar' r.pk %}" class="accion-eliminar">Eliminar</a>{% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% include 'marketplace/_paginacion.html' %}
+    {% else %}
+        <p class="sin-resultados">{% if q %}No hay resultados para «{{ q }}».{% else %}Todavía no hay registros. Se crean desde el formulario de inicio o con el botón de arriba.{% endif %}</p>
+    {% endif %}
+</section>
+{% endblock %}

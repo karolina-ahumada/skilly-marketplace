@@ -1,0 +1,19 @@
+{% extends 'marketplace/base.html' %}
+{% block titulo %}Ingresar - Skilly{% endblock %}
+
+{% block contenido %}
+<div class="contenedor-form">
+    <div class="tarjeta-form">
+        <h2>Ingresa a tu cuenta</h2>
+        <form method="POST">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ siguiente }}">
+
+            {% include 'marketplace/_campos_form.html' %}
+
+            <button type="submit" class="boton-principal">Ingresar</button>
+        </form>
+    </div>
+    <p class="texto-legal">¿Aún no tienes cuenta? <a href="{% url 'inicio' %}">Regístrate</a></p>
+</div>
+{% endblock %}

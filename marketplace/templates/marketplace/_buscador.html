@@ -1,0 +1,7 @@
+{% if con_buscador %}
+<form method="GET" class="buscador" role="search">
+    <input type="search" name="q" value="{{ q }}" placeholder="{{ placeholder|default:'Buscar...' }}" aria-label="Buscar">
+    <button type="submit" class="boton-crear">Buscar</button>
+    {% if q %}<a href="?" class="boton-cancelar">Limpiar</a>{% endif %}
+</form>
+{% endif %}

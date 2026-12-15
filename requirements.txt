@@ -1,0 +1,4 @@
+# Django 5.2 (LTS): funciona con Python 3.10 a 3.14, MySQL 8.0+ y MariaDB 10.5+.
+# (5.2.8 es la primera versión compatible con Python 3.14)
+Django>=5.2.8,<6.0
+mysqlclient>=2.2.1

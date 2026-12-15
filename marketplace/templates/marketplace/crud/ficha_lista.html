@@ -1,0 +1,50 @@
+{% extends 'marketplace/base.html' %}
+{% block titulo %}Fichas de servicio - Gestión Skilly{% endblock %}
+
+{% block contenido %}
+<section class="hero-filtro">
+    <p class="breadcrumb"><a href="{% url 'gestion' %}">Gestión</a> / Fichas de servicio</p>
+    <div class="cabecera-crud">
+        <h1>Fichas de servicio</h1>
+        {% if perms.marketplace.add_fichaservicio %}
+            <a href="{% url 'ficha_crear' %}" class="boton-crear">+ Nueva ficha</a>
+        {% endif %}
+    </div>
+</section>
+
+<section class="lista-profesionales">
+    {% include 'marketplace/_buscador.html' with placeholder='Buscar por servicio o profesional' %}
+
+    <p class="contador">{{ page_obj.paginator.count }} ficha{{ page_obj.paginator.count|pluralize }}</p>
+
+    {% if page_obj %}
+        <div class="tabla-contenedor">
+            <table class="tabla-crud">
+                <thead>
+                    <tr>
+                        <th>ID</th><th>Servicio</th><th>Profesional</th><th>Precio desde</th><th>Disponible</th><th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for f in page_obj %}
+                        <tr>
+                            <td>{{ f.id }}</td>
+                            <td>{{ f.servicio.nombre }}</td>
+                            <td>{{ f.profesional.nombre }}</td>
+                            <td>{% if f.precio_referencial %}${{ f.precio_referencial }}{% else %}—{% endif %}</td>
+                            <td>{% if f.disponible %}Sí{% else %}No{% endif %}</td>
+                            <td class="acciones">
+                                {% if perms.marketplace.change_fichaservicio %}<a href="{% url 'ficha_editar' f.pk %}" class="accion-editar">Editar</a>{% endif %}
+                                {% if perms.marketplace.delete_fichaservicio %}<a href="{% url 'ficha_eliminar' f.pk %}" class="accion-eliminar">Eliminar</a>{% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% include 'marketplace/_paginacion.html' %}
+    {% else %}
+        <p class="sin-resultados">{% if q %}No hay resultados para «{{ q }}».{% else %}Todavía no hay fichas de servicio.{% endif %}</p>
+    {% endif %}
+</section>
+{% endblock %}

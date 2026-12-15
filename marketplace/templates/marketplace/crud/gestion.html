@@ -1,0 +1,28 @@
+{% extends 'marketplace/base.html' %}
+{% block titulo %}Gestión - Skilly{% endblock %}
+
+{% block contenido %}
+<section class="hero-servicios">
+    <p class="breadcrumb">Inicio / Gestión</p>
+    <h1>Panel de gestión</h1>
+    <p>Crea, edita y elimina los datos guardados en la base de datos MySQL.</p>
+</section>
+
+<section class="grid-categorias">
+    {% for t in tablas %}
+        <a href="{% url t.url %}" class="tarjeta-categoria">
+            <div class="icono-categoria">{{ t.icono }}</div>
+            <h3>{{ t.nombre }}</h3>
+            <p>{{ t.total }} registro{{ t.total|pluralize }}</p>
+        </a>
+    {% endfor %}
+</section>
+
+<div class="sesion">
+    <span>Sesión iniciada como <strong>{{ user.get_username }}</strong></span>
+    <form method="POST" action="{% url 'gestion_salir' %}">
+        {% csrf_token %}
+        <button type="submit" class="boton-cancelar">Cerrar sesión</button>
+    </form>
+</div>
+{% endblock %}

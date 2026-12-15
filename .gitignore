@@ -1,0 +1,27 @@
+# Entornos virtuales y secretos
+venv/
+.venv/
+env/
+.env
+*.env
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Django
+*.sqlite3
+*.log
+staticfiles/
+media/
+
+# Editores y sistema
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Comprimidos
+*.zip

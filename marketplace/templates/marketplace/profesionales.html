@@ -1,0 +1,56 @@
+{% extends 'marketplace/base.html' %}
+{% block titulo %}{{ nombre_categoria }} - Skilly{% endblock %}
+
+{% block contenido %}
+<section class="hero-filtro">
+    <p class="breadcrumb">
+        <a href="{% url 'lista_servicios' %}">Servicios</a> / {{ nombre_categoria }}
+    </p>
+
+    <div class="filtros-nivel">
+        <a href="?nivel=todos" class="chip {% if nivel_filtro == 'todos' %}chip-activo{% endif %}">Todos</a>
+        {% for valor, etiqueta in niveles %}
+            <a href="?nivel={{ valor }}" class="chip {% if nivel_filtro == valor %}chip-activo{% endif %}">
+                {{ etiqueta }}
+            </a>
+        {% endfor %}
+    </div>
+</section>
+
+{% if servicios %}
+<section class="servicios-categoria">
+    <h2>Servicios de {{ nombre_categoria }}</h2>
+    <div class="filtros-nivel">
+        {% for s in servicios %}
+            <a href="{% url 'detalle_servicio' s.id %}" class="chip">{{ s.nombre }}</a>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<section class="lista-profesionales">
+    <p class="contador">{{ total_encontrados }} profesional{{ total_encontrados|pluralize:"es" }} encontrado{{ total_encontrados|pluralize }}</p>
+
+    {% if profesionales %}
+        <div class="grid-profesionales">
+            {% for p in profesionales %}
+                <div class="tarjeta-profesional">
+                    <div class="avatar-placeholder">{{ p.nombre|first }}</div>
+                    <h3>{{ p.nombre }}</h3>
+                    <p class="especialidad">{{ p.especialidad }} · {{ p.ciudad }}</p>
+                    <span class="badge-nivel">{{ p.get_nivel_display }}</span>
+                    <p class="rating">⭐ {{ p.calificacion }} <span class="resenas">({{ p.numero_resenas }} reseñas)</span></p>
+                    <div class="tags">
+                        {% for tag in p.lista_tags %}
+                            <span class="tag">{{ tag }}</span>
+                        {% endfor %}
+                    </div>
+                    <a href="{% url 'detalle_profesional' p.pk %}" class="boton-secundario">Ver perfil</a>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="sin-resultados">No hay profesionales con este filtro todavía.</p>
+    {% endif %}
+</section>
+{% endblock %}

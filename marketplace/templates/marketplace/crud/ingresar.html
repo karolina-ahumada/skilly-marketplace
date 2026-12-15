@@ -1,0 +1,20 @@
+{% extends 'marketplace/base.html' %}
+{% block titulo %}Acceso del personal - Skilly{% endblock %}
+
+{% block contenido %}
+<div class="contenedor-form">
+    <div class="tarjeta-form">
+        <h2>Acceso del personal</h2>
+        <p class="ayuda">Panel de gestión de Skilly. Solo para el equipo administrador.</p>
+        <form method="POST">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ next }}">
+
+            {% include 'marketplace/_campos_form.html' %}
+
+            <button type="submit" class="boton-principal">Ingresar al panel</button>
+        </form>
+    </div>
+    <p class="texto-legal">¿Eres cliente o profesional? <a href="{% url 'ingresar' %}">Ingresa aquí</a></p>
+</div>
+{% endblock %}

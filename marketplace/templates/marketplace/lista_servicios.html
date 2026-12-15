@@ -1,0 +1,20 @@
+{% extends 'marketplace/base.html' %}
+{% block titulo %}Servicios - Skilly{% endblock %}
+
+{% block contenido %}
+<section class="hero-servicios">
+    <p class="breadcrumb">Inicio / Servicios</p>
+    <h1>Todos los servicios</h1>
+    <p>Encuentra el profesional ideal para cada necesidad de tu hogar o familia.</p>
+</section>
+
+<section class="grid-categorias">
+    {% for cat in categorias %}
+        <a href="{% url 'profesionales_categoria' cat.slug %}" class="tarjeta-categoria">
+            <div class="icono-categoria">{{ cat.icono }}</div>
+            <h3>{{ cat.nombre }}</h3>
+            <p>{{ cat.total }} profesional{{ cat.total|pluralize:"es" }} disponible{{ cat.total|pluralize }}</p>
+        </a>
+    {% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'marketplace/base.html' %}
+{% block titulo %}{{ titulo }} - Skilly{% endblock %}
+
+{% block contenido %}
+<div class="contenedor-form">
+    <p class="breadcrumb">
+        <a href="{% url inicio_url %}">{{ inicio_etiqueta }}</a> / <a href="{% url url_lista %}">Volver a la lista</a>
+    </p>
+
+    <div class="tarjeta-form">
+        <h2>{{ titulo }}</h2>
+        <form method="POST"{% if confirmar %} data-confirmar="{{ confirmar }}"{% endif %}>
+            {% csrf_token %}
+
+            {% include 'marketplace/_campos_form.html' %}
+
+            <button type="submit" class="boton-principal">Guardar</button>
+            <a href="{% url url_lista %}" class="boton-cancelar boton-ancho">Cancelar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

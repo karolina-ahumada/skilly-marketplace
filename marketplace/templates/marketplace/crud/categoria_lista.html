@@ -1,0 +1,50 @@
+{% extends 'marketplace/base.html' %}
+{% block titulo %}Categorías - Gestión Skilly{% endblock %}
+
+{% block contenido %}
+<section class="hero-filtro">
+    <p class="breadcrumb"><a href="{% url 'gestion' %}">Gestión</a> / Categorías</p>
+    <div class="cabecera-crud">
+        <h1>Categorías</h1>
+        {% if perms.marketplace.add_categoria %}
+            <a href="{% url 'categoria_crear' %}" class="boton-crear">+ Nueva categoría</a>
+        {% endif %}
+    </div>
+</section>
+
+<section class="lista-profesionales">
+    {% include 'marketplace/_buscador.html' with placeholder='Buscar por nombre o slug' %}
+
+    <p class="contador">{{ page_obj.paginator.count }} categoría{{ page_obj.paginator.count|pluralize }}</p>
+
+    {% if page_obj %}
+        <div class="tabla-contenedor">
+            <table class="tabla-crud">
+                <thead>
+                    <tr>
+                        <th>ID</th><th>Ícono</th><th>Nombre</th><th>Slug</th><th>Servicios</th><th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for c in page_obj %}
+                        <tr>
+                            <td>{{ c.id }}</td>
+                            <td>{{ c.icono }}</td>
+                            <td>{{ c.nombre }}</td>
+                            <td>{{ c.slug }}</td>
+                            <td>{{ c.total_servicios }}</td>
+                            <td class="acciones">
+                                {% if perms.marketplace.change_categoria %}<a href="{% url 'categoria_editar' c.pk %}" class="accion-editar">Editar</a>{% endif %}
+                                {% if perms.marketplace.delete_categoria %}<a href="{% url 'categoria_eliminar' c.pk %}" class="accion-eliminar">Eliminar</a>{% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% include 'marketplace/_paginacion.html' %}
+    {% else %}
+        <p class="sin-resultados">{% if q %}No hay resultados para «{{ q }}».{% else %}Todavía no hay categorías.{% endif %}</p>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends 'marketplace/base.html' %}
+{% block titulo %}Profesionales - Gestión Skilly{% endblock %}
+
+{% block contenido %}
+<section class="hero-filtro">
+    <p class="breadcrumb"><a href="{% url 'gestion' %}">Gestión</a> / Profesionales</p>
+    <div class="cabecera-crud">
+        <h1>Profesionales</h1>
+        {% if perms.marketplace.add_profesional %}
+            <a href="{% url 'profesional_crear' %}" class="boton-crear">+ Nuevo profesional</a>
+        {% endif %}
+    </div>
+</section>
+
+<section class="lista-profesionales">
+    {% include 'marketplace/_buscador.html' with placeholder='Buscar por nombre, especialidad o ciudad' %}
+
+    <p class="contador">{{ page_obj.paginator.count }} profesional{{ page_obj.paginator.count|pluralize:"es" }}</p>
+
+    {% if page_obj %}
+        <div class="tabla-contenedor">
+            <table class="tabla-crud">
+                <thead>
+                    <tr>
+                        <th>ID</th><th>Nombre</th><th>Especialidad</th><th>Ciudad</th><th>Nivel</th>
+                        <th>Calificación</th><th>Reseñas</th><th>Fichas</th><th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in page_obj %}
+                        <tr>
+                            <td>{{ p.id }}</td>
+                            <td>{{ p.nombre }}</td>
+                            <td>{{ p.especialidad }}</td>
+                            <td>{{ p.ciudad }}</td>
+                            <td><span class="badge-nivel">{{ p.get_nivel_display }}</span></td>
+                            <td>⭐ {{ p.calificacion }}</td>
+                            <td>{{ p.numero_resenas }}</td>
+                            <td>{{ p.total_fichas }}</td>
+                            <td class="acciones">
+                                {% if perms.marketplace.change_profesional %}<a href="{% url 'profesional_editar' p.pk %}" class="accion-editar">Editar</a>{% endif %}
+                                {% if perms.marketplace.delete_profesional %}<a href="{% url 'profesional_eliminar' p.pk %}" class="accion-eliminar">Eliminar</a>{% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% include 'marketplace/_paginacion.html' %}
+    {% else %}
+        <p class="sin-resultados">{% if q %}No hay resultados para «{{ q }}».{% else %}Todavía no hay profesionales.{% endif %}</p>
+    {% endif %}
+</section>
+{% endblock %}

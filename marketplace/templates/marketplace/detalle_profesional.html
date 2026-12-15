@@ -1,0 +1,48 @@
+{% extends 'marketplace/base.html' %}
+{% block titulo %}{{ profesional.nombre }} - Skilly{% endblock %}
+
+{% block contenido %}
+<section class="hero-filtro">
+    <p class="breadcrumb">
+        <a href="{% url 'lista_servicios' %}">Servicios</a> / {{ profesional.nombre }}
+    </p>
+    <h1>{{ profesional.nombre }}</h1>
+    <p class="especialidad">{{ profesional.especialidad }} · {{ profesional.ciudad }}</p>
+    <span class="badge-nivel">{{ profesional.get_nivel_display }}</span>
+    <p class="rating">⭐ {{ profesional.calificacion }} <span class="resenas">({{ profesional.numero_resenas }} reseñas)</span></p>
+</section>
+
+<section class="lista-profesionales">
+    <div class="tags">
+        {% for tag in profesional.lista_tags %}
+            <span class="tag">{{ tag }}</span>
+        {% endfor %}
+    </div>
+
+    {% if profesional.habilidades_blandas %}
+        <p><strong>Habilidades blandas:</strong> {{ profesional.habilidades_blandas }}</p>
+    {% endif %}
+    {% if profesional.debilidades %}
+        <p><strong>A mejorar:</strong> {{ profesional.debilidades }}</p>
+    {% endif %}
+
+    <h2>Servicios que ofrece</h2>
+    {% if fichas %}
+        <div class="grid-profesionales">
+            {% for f in fichas %}
+                <div class="tarjeta-profesional">
+                    <h3>{{ f.servicio.nombre }}</h3>
+                    <p class="especialidad">{{ f.servicio.categoria.nombre }}</p>
+                    {% if f.precio_referencial %}
+                        <p class="especialidad">Desde ${{ f.precio_referencial }}</p>
+                    {% endif %}
+                    {% if f.descripcion %}<p>{{ f.descripcion }}</p>{% endif %}
+                    <a href="{% url 'solicitar_ficha' f.pk %}" class="boton-secundario">Solicitar este servicio</a>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="sin-resultados">Este profesional todavía no tiene servicios disponibles.</p>
+    {% endif %}
+</section>
+{% endblock %}

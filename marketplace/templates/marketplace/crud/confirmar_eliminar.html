@@ -1,0 +1,28 @@
+{% extends 'marketplace/base.html' %}
+{% block titulo %}Eliminar - Skilly{% endblock %}
+
+{% block contenido %}
+<div class="contenedor-form">
+    <p class="breadcrumb">
+        <a href="{% url inicio_url %}">{{ inicio_etiqueta }}</a> / <a href="{% url url_lista %}">Volver a la lista</a>
+    </p>
+
+    <div class="tarjeta-form">
+        <h2>{{ pregunta }}</h2>
+        {% if detalle %}
+            <p>{{ detalle }}</p>
+        {% else %}
+            <p>Vas a eliminar <strong>{{ objeto }}</strong> de la base de datos. Esta acción no se puede deshacer.</p>
+        {% endif %}
+        {% if aviso %}
+            <p class="aviso">⚠️ {{ aviso }}</p>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+            <button type="submit" class="boton-principal boton-peligro">{{ boton }}</button>
+            <a href="{% url url_lista %}" class="boton-cancelar boton-ancho">Cancelar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

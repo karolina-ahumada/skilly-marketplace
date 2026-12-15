@@ -1,0 +1,96 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}Skilly{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'marketplace/css/estilos.css' %}">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="navbar-marca">
+            <span class="navbar-icono">✦</span>
+            <span>skilly</span>
+        </div>
+        <nav class="navbar-links" aria-label="Principal">
+            <a href="{% url 'lista_servicios' %}">Servicios</a>
+
+            {% if registro_actual %}
+                {% if registro_actual.tipo_usuario == 'profesional' %}
+                    <a href="{% url 'mis_servicios' %}">Mis servicios</a>
+                    <a href="{% url 'mis_solicitudes' %}">Solicitudes</a>
+                    <a href="{% url 'mi_perfil' %}">Mi perfil</a>
+                {% else %}
+                    <a href="{% url 'mis_solicitudes' %}">Mis solicitudes</a>
+                {% endif %}
+                <form method="POST" action="{% url 'salir' %}" class="form-salir">
+                    {% csrf_token %}
+                    <button type="submit" class="enlace-boton">Salir ({{ registro_actual.nombre }})</button>
+                </form>
+            {% else %}
+                <a href="{% url 'ingresar' %}">Ingresar</a>
+                <a href="{% url 'inicio' %}">Registrarse</a>
+            {% endif %}
+
+            {% if user.is_staff %}
+                <a href="{% url 'gestion' %}">Gestión</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main>
+        {% if messages %}
+            <div class="mensajes">
+                {% for mensaje in messages %}
+                    <div class="mensaje mensaje-{{ mensaje.tags }}">{{ mensaje }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block contenido %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="footer-col">
+            <p><strong>skilly</strong></p>
+            <p>Plataforma de servicios profesionales para familias.</p>
+        </div>
+        <div class="footer-col">
+            <p class="footer-titulo">NIVELES</p>
+            <p>Talento Emergente</p>
+            <p>Profesional Capacitado</p>
+            <p>Especialista Avanzado</p>
+            <p>Innovador Creativo</p>
+        </div>
+        <div class="footer-col">
+            <p class="footer-titulo">PLATAFORMA</p>
+            <p><a href="{% url 'lista_servicios' %}">Servicios</a></p>
+            <p><a href="{% url 'gestion' %}">Acceso administración</a></p>
+            <p><a href="{% url 'preferencias_cookies' %}">Cookies</a></p>
+        </div>
+    </footer>
+
+    {% url 'preferencias_cookies' as pagina_cookies %}
+    {% if not cookies_decidido and request.path != pagina_cookies %}
+        <section class="aviso-cookies" aria-label="Aviso de cookies">
+            <h2>Skilly usa cookies</h2>
+            <p>Usamos <strong>cookies necesarias</strong> para mantener tu sesión iniciada y proteger los formularios. Con tu permiso, también usamos una <strong>cookie de preferencias</strong> para recordar el nivel que eliges al filtrar profesionales. No usamos cookies de publicidad ni de seguimiento. <a href="{{ pagina_cookies }}">Ver el detalle de cada cookie</a>.</p>
+            {% include 'marketplace/_form_cookies.html' %}
+        </section>
+    {% endif %}
+
+    <script>
+        // Confirmación antes de enviar: los formularios (o botones) con data-confirmar
+        // muestran la pregunta y solo se envían si la persona acepta.
+        document.addEventListener('submit', function (evento) {
+            var boton = evento.submitter;
+            var pregunta = (boton && boton.dataset.confirmar) || evento.target.dataset.confirmar;
+            if (pregunta && !window.confirm(pregunta)) {
+                evento.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>

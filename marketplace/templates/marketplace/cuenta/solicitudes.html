@@ -1,0 +1,80 @@
+{% extends 'marketplace/base.html' %}
+{% block titulo %}{% if es_profesional %}Solicitudes recibidas{% else %}Mis solicitudes{% endif %} - Skilly{% endblock %}
+
+{% block contenido %}
+<section class="hero-filtro">
+    <p class="breadcrumb">Mi cuenta / {% if es_profesional %}Solicitudes{% else %}Mis solicitudes{% endif %}</p>
+    <h1>{% if es_profesional %}Solicitudes recibidas{% else %}Mis solicitudes{% endif %}</h1>
+</section>
+
+<section class="lista-profesionales">
+    <p class="contador">{{ page_obj.paginator.count }} solicitud{{ page_obj.paginator.count|pluralize:"es" }}</p>
+
+    {% if page_obj %}
+        <div class="tabla-contenedor">
+            <table class="tabla-crud">
+                <thead>
+                    <tr>
+                        {% if es_profesional %}<th>Cliente</th>{% else %}<th>Profesional</th>{% endif %}
+                        <th>Servicio</th><th>Mensaje</th><th>Estado</th><th>Creada</th><th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for s in page_obj %}
+                        <tr>
+                            <td>
+                                {% if es_profesional %}
+                                    {{ s.cliente.nombre }} {{ s.cliente.apellido }}
+                                    {% if s.estado == 'aceptada' or s.estado == 'finalizada' %}
+                                        <br><small class="ayuda">{{ s.cliente.email }}{% if s.cliente.telefono %} · {{ s.cliente.telefono }}{% endif %}</small>
+                                    {% endif %}
+                                {% else %}
+                                    <a href="{% url 'detalle_profesional' s.ficha.profesional.pk %}">{{ s.ficha.profesional.nombre }}</a>
+                                {% endif %}
+                            </td>
+                            <td>{{ s.ficha.servicio.nombre }}</td>
+                            <td>{{ s.mensaje|default:"—"|truncatechars:60 }}</td>
+                            <td><span class="badge-nivel estado-{{ s.estado }}">{{ s.get_estado_display }}</span></td>
+                            <td>{{ s.creado_en|date:"d-m-Y H:i" }}</td>
+                            <td class="acciones">
+                                {% if es_profesional %}
+                                    {% if s.estado == 'pendiente' %}
+                                        <form method="POST" action="{% url 'solicitud_estado' s.pk %}">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="estado" value="aceptada">
+                                            <button type="submit" class="accion-editar" data-confirmar="¿Aceptar esta solicitud?">Aceptar</button>
+                                        </form>
+                                        <form method="POST" action="{% url 'solicitud_estado' s.pk %}">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="estado" value="rechazada">
+                                            <button type="submit" class="accion-eliminar" data-confirmar="¿Rechazar esta solicitud?">Rechazar</button>
+                                        </form>
+                                    {% elif s.estado == 'aceptada' %}
+                                        <form method="POST" action="{% url 'solicitud_estado' s.pk %}">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="estado" value="finalizada">
+                                            <button type="submit" class="accion-editar" data-confirmar="¿Marcar esta solicitud como finalizada?">Marcar finalizada</button>
+                                        </form>
+                                    {% else %}—{% endif %}
+                                {% else %}
+                                    {% if s.estado == 'pendiente' %}
+                                        <a href="{% url 'solicitud_mia_editar' s.pk %}" class="accion-editar">Editar</a>
+                                        <a href="{% url 'solicitud_mia_cancelar' s.pk %}" class="accion-eliminar">Cancelar</a>
+                                    {% else %}—{% endif %}
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% include 'marketplace/_paginacion.html' %}
+    {% else %}
+        {% if es_profesional %}
+            <p class="sin-resultados">Todavía no has recibido solicitudes. Cuando un cliente elija uno de tus servicios, aparecerá aquí.</p>
+        {% else %}
+            <p class="sin-resultados">Aún no has pedido ningún servicio. <a href="{% url 'lista_servicios' %}">Explora los servicios</a> y elige un profesional.</p>
+        {% endif %}
+    {% endif %}
+</section>
+{% endblock %}

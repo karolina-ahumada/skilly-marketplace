@@ -1,0 +1,38 @@
+{% extends 'marketplace/base.html' %}
+{% block titulo %}Registro - Skilly{% endblock %}
+
+{% block contenido %}
+<div class="contenedor-form">
+
+    <div class="toggle">
+        <a href="?tipo=profesional" class="toggle-opcion {% if tipo_seleccionado == 'profesional' %}toggle-activo{% endif %}">
+            🔧 Soy Profesional
+        </a>
+        <a href="?tipo=cliente" class="toggle-opcion {% if tipo_seleccionado == 'cliente' %}toggle-activo{% endif %}">
+            🏠 Soy Cliente
+        </a>
+    </div>
+
+    <div class="tarjeta-form">
+        {% if tipo_seleccionado == 'profesional' %}
+            <h2>Información personal</h2>
+        {% else %}
+            <h2>¿Qué necesitas?</h2>
+        {% endif %}
+
+        <form method="POST" data-confirmar="¿Confirmas que quieres crear tu cuenta en Skilly?">
+            {% csrf_token %}
+            <input type="hidden" name="tipo_usuario" value="{{ tipo_seleccionado }}">
+
+            {% include 'marketplace/_campos_form.html' %}
+
+            <button type="submit" class="boton-principal">
+                {% if tipo_seleccionado == 'profesional' %}Crear mi cuenta →{% else %}Crear mi cuenta y buscar →{% endif %}
+            </button>
+        </form>
+    </div>
+
+    <p class="texto-legal">¿Ya tienes cuenta? <a href="{% url 'ingresar' %}">Ingresa aquí</a></p>
+    <p class="texto-legal">Al registrarte aceptas nuestros términos y privacidad.</p>
+</div>
+{% endblock %}

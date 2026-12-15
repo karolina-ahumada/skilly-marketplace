@@ -1,0 +1,52 @@
+{% extends 'marketplace/base.html' %}
+{% block titulo %}Solicitudes - Gestión Skilly{% endblock %}
+
+{% block contenido %}
+<section class="hero-filtro">
+    <p class="breadcrumb"><a href="{% url 'gestion' %}">Gestión</a> / Solicitudes</p>
+    <div class="cabecera-crud">
+        <h1>Solicitudes</h1>
+        {% if perms.marketplace.add_solicitud %}
+            <a href="{% url 'solicitud_crear' %}" class="boton-crear">+ Nueva solicitud</a>
+        {% endif %}
+    </div>
+</section>
+
+<section class="lista-profesionales">
+    {% include 'marketplace/_buscador.html' with placeholder='Buscar por cliente, servicio o profesional' %}
+
+    <p class="contador">{{ page_obj.paginator.count }} solicitud{{ page_obj.paginator.count|pluralize:"es" }}</p>
+
+    {% if page_obj %}
+        <div class="tabla-contenedor">
+            <table class="tabla-crud">
+                <thead>
+                    <tr>
+                        <th>ID</th><th>Cliente</th><th>Servicio</th><th>Profesional</th>
+                        <th>Estado</th><th>Creada</th><th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for s in page_obj %}
+                        <tr>
+                            <td>{{ s.id }}</td>
+                            <td>{{ s.cliente.nombre }} {{ s.cliente.apellido }}</td>
+                            <td>{{ s.ficha.servicio.nombre }}</td>
+                            <td>{{ s.ficha.profesional.nombre }}</td>
+                            <td><span class="badge-nivel">{{ s.get_estado_display }}</span></td>
+                            <td>{{ s.creado_en|date:"d-m-Y H:i" }}</td>
+                            <td class="acciones">
+                                {% if perms.marketplace.change_solicitud %}<a href="{% url 'solicitud_editar' s.pk %}" class="accion-editar">Editar</a>{% endif %}
+                                {% if perms.marketplace.delete_solicitud %}<a href="{% url 'solicitud_eliminar' s.pk %}" class="accion-eliminar">Eliminar</a>{% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% include 'marketplace/_paginacion.html' %}
+    {% else %}
+        <p class="sin-resultados">{% if q %}No hay resultados para «{{ q }}».{% else %}Todavía no hay solicitudes. Para crear una, primero debe existir un registro de tipo cliente.{% endif %}</p>
+    {% endif %}
+</section>
+{% endblock %}

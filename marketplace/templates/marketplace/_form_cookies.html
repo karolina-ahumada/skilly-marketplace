@@ -1,0 +1,22 @@
+{# Formulario para elegir las cookies. Lo usan el aviso (base.html) y la página /cookies/. #}
+<form method="POST" action="{% url 'preferencias_cookies' %}">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ siguiente_cookies|default:request.get_full_path }}">
+
+    <div class="opciones-cookies">
+        <label>
+            <input type="checkbox" name="necesarias" value="si" {% if cookies_necesarias %}checked{% endif %}>
+            <span><strong>Necesarias</strong>: mantienen tu sesión iniciada y protegen los formularios. Si las desactivas, puedes ver los servicios, pero no podrás registrarte ni iniciar sesión.</span>
+        </label>
+        <label>
+            <input type="checkbox" name="preferencias" value="si" {% if cookies_preferencias %}checked{% endif %}>
+            <span><strong>Preferencias</strong>: recuerdan el nivel que elegiste al filtrar profesionales, para no tener que elegirlo otra vez.</span>
+        </label>
+    </div>
+
+    <div class="botones-cookies">
+        <button type="submit" name="aceptar_todas" class="boton-secundario">Aceptar todas</button>
+        <button type="submit" name="solo_necesarias" class="boton-cancelar">Solo necesarias</button>
+        <button type="submit" name="guardar" class="boton-cancelar">Guardar selección</button>
+    </div>
+</form>

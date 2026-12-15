@@ -1,0 +1,43 @@
+{% extends 'marketplace/base.html' %}
+{% block titulo %}Mis servicios - Skilly{% endblock %}
+
+{% block contenido %}
+<section class="hero-filtro">
+    <p class="breadcrumb">Mi cuenta / Mis servicios</p>
+    <div class="cabecera-crud">
+        <h1>Mis servicios</h1>
+        <a href="{% url 'mi_servicio_crear' %}" class="boton-crear">+ Agregar servicio</a>
+    </div>
+</section>
+
+<section class="lista-profesionales">
+    <p class="contador">{{ page_obj.paginator.count }} servicio{{ page_obj.paginator.count|pluralize }} publicado{{ page_obj.paginator.count|pluralize }} en tu perfil</p>
+
+    {% if page_obj %}
+        <div class="tabla-contenedor">
+            <table class="tabla-crud">
+                <thead>
+                    <tr><th>Servicio</th><th>Categoría</th><th>Precio desde</th><th>Disponible</th><th>Acciones</th></tr>
+                </thead>
+                <tbody>
+                    {% for f in page_obj %}
+                        <tr>
+                            <td>{{ f.servicio.nombre }}</td>
+                            <td>{{ f.servicio.categoria.nombre }}</td>
+                            <td>{% if f.precio_referencial %}${{ f.precio_referencial }}{% else %}—{% endif %}</td>
+                            <td>{% if f.disponible %}Sí{% else %}No{% endif %}</td>
+                            <td class="acciones">
+                                <a href="{% url 'mi_servicio_editar' f.pk %}" class="accion-editar">Editar</a>
+                                <a href="{% url 'mi_servicio_eliminar' f.pk %}" class="accion-eliminar">Eliminar</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% include 'marketplace/_paginacion.html' %}
+    {% else %}
+        <p class="sin-resultados">Aún no ofreces ningún servicio. Agrega el primero para aparecer en el marketplace.</p>
+    {% endif %}
+</section>
+{% endblock %}
