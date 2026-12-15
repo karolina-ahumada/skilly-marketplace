@@ -107,10 +107,10 @@ profesional; usan una base temporal `test_skilly`):
 python manage.py test marketplace
 ```
 
-## Requisitos de la Evaluación 3 (dónde está cada uno)
+## Funcionalidades y dónde están
 
-| Requisito de la pauta | Dónde está |
-|-----------------------|------------|
+| Funcionalidad | Dónde está |
+|---------------|------------|
 | Conexión a MySQL, modelos relacionados y migraciones | `settings.py` (`DATABASES`), `models.py`, `migrations/`, `crear_base_datos.sql` |
 | Django Admin (registro de modelos, búsquedas, filtros, listas) | `marketplace/admin.py` → entrar en `/admin/` con el superusuario |
 | CRUD con formularios, validación y mensajes | `/gestion/` (`views_crud.py`) y `/cuenta/...` (`views_cuenta.py`) |
@@ -119,10 +119,6 @@ python manage.py test marketplace
 | Protección según permisos | Cada vista de `/gestion/` exige su permiso nativo (`@con_permiso('marketplace.add_categoria')`, etc.); los botones se ocultan con `{% if perms... %}`. Grupo **Moderadores** (migración `0004`): ve todo y modifica fichas y solicitudes, pero no crea ni elimina. Sin permiso: página 403 |
 | Sesiones | `request.session` guarda al usuario y la respuesta del captcha; el menú y las vistas dependen de la sesión |
 | Cookies | Aviso de cookies donde el usuario elige **necesarias** y **preferencias** (`cookies.py`, `views.py`, `/cookies/`). `consentimiento_cookies` guarda la elección y `nivel_preferido` recuerda el filtro de nivel solo si se aceptan las preferencias. Sin las necesarias no se puede registrar ni iniciar sesión |
-
-Demostración sugerida: ingresar a `/admin/` (gestión de registros y usuarios) → CRUD de una solicitud
-como cliente → cerrar sesión → intentar abrir `/gestion/` o `/cuenta/solicitudes/` sin sesión (te redirige al login)
-→ aceptar cookies en el aviso, filtrar por nivel y revisar `nivel_preferido` en las herramientas del navegador.
 
 Si ya tenías la base creada, `python manage.py migrate` aplica también las migraciones `0003`
 (enlace cuenta pública ↔ usuario de Django) y `0004` (grupo Moderadores).
@@ -179,28 +175,3 @@ skilly/
     │   └── crud/                # gestion.html, *_lista.html, formulario.html, confirmar_eliminar.html
     └── static/marketplace/css/  # estilos.css
 ```
-
-## Qué explicar en la presentación
-
-- **Models:** 6 modelos en `marketplace/models.py`. La relación muchos a muchos
-  entre `Servicio` y `Profesional` se resuelve con `FichaServicio` (`through`),
-  que guarda precio, descripción y disponibilidad de cada oferta.
-- **Views:** `inicio()` usa `if` para decidir qué tipo de registro mostrar y un `ModelForm`
-  (`RegistroPublicoForm`) para validar; `lista_servicios()` usa un `for` para calcular el
-  conteo de profesionales por categoría; `profesionales_por_categoria()` usa `if` para
-  aplicar el filtro de nivel; `detalle_servicio()` y `detalle_profesional()` muestran las
-  fichas elegibles; `views_cuenta.py` contiene el CRUD que usan clientes y profesionales.
-- **Templates:** `base.html` define navbar/footer comunes; las demás extienden
-  con `{% extends %}` y muestran datos dinámicos con `{{ }}`, `{% for %}` y `{% if %}`.
-- **Base de datos:** MySQL (base `skilly`), configurada en `DATABASES` de `settings.py`
-  con el driver `mysqlclient`. Las tablas las crea `migrate` a partir de los modelos y
-  coinciden con el diagrama. Se pueden revisar en HeidiSQL.
-- **CRUD:** en `/gestion/`, cada tabla tiene listar, crear, editar y eliminar
-  (`views_crud.py`), con `ModelForm` para validar (`forms.py`). Además, clientes y
-  profesionales hacen su propio CRUD desde la interfaz pública (`views_cuenta.py`).
-  Se demuestra con `python manage.py test marketplace`.
-- **Seguridad:** contraseñas con hash y validadores, CSRF, correo único, sesión por cuenta
-  y comprobación de dueño en cada vista (nadie edita datos ajenos).
-- **ODS:** ODS 8 (Trabajo decente y crecimiento económico): Skilly formaliza y da
-  visibilidad al trabajo independiente, con niveles de progresión
-  (Emergente → Innovador) que incentivan la calidad.
